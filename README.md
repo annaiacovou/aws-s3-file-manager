@@ -95,10 +95,10 @@ venv/bin/pip install -r requirements.txt
 3. Quick test (replace `YOUR_BUCKET_NAME`):
 
 ```bash
-venv/bin/python -c "import boto3; print(boto3.client('s3', region_name='ap-southeast-2').list_objects_v2(Bucket='YOUR_BUCKET_NAME').get('KeyCount'))"
+venv/bin/python check_s3.py YOUR_BUCKET_NAME
 ```
 
-   It should print `0`. If it says `AccessDenied` or `Unable to locate credentials`,
+   It should print `OK: ...`. If it says `AccessDenied` or `Unable to locate credentials`,
    go back to Steps 2–3.
 
 ## Step 7: Run it as a service
