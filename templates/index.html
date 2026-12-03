@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S3 File Manager</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1f2328; }
+    h1 { margin-bottom: .2rem; }
+    .sub { color: #656d76; margin-top: 0; }
+    .flash { background: #ddf4ff; border: 1px solid #54aeff; padding: .6rem .8rem; border-radius: 6px; }
+    form.upload { display: flex; gap: .5rem; margin: 1.5rem 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #d0d7de; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    button { cursor: pointer; }
+    .del { background: none; border: none; color: #cf222e; }
+    .empty { color: #656d76; }
+  </style>
+</head>
+<body>
+  <h1>S3 File Manager</h1>
+  <p class="sub">Bucket: <code>{{ bucket }}</code></p>
+
+  {% for message in get_flashed_messages() %}
+    <p class="flash">{{ message }}</p>
+  {% endfor %}
+
+  <form class="upload" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit">Upload</button>
+  </form>
+
+  {% if files %}
+  <table>
+    <thead><tr><th>Name</th><th class="num">Size</th><th>Uploaded</th><th></th></tr></thead>
+    <tbody>
+    {% for f in files %}
+      <tr>
+        <td><a href="{{ url_for('download', key=f.Key) }}">{{ f.Key }}</a></td>
+        <td class="num">{{ (f.Size / 1024) | round(1) }} KB</td>
+        <td>{{ f.LastModified.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>
+          <form action="{{ url_for('delete', key=f.Key) }}" method="post"
+                onsubmit="return confirm('Delete {{ f.Key }}?')">
+            <button class="del" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No files yet. Upload one above.</p>
+  {% endif %}
+</body>
+</html>

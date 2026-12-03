@@ -1,0 +1,14 @@
+[Unit]
+Description=S3 File Manager
+After=network.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/aws-s3-file-manager
+Environment=BUCKET_NAME=BUCKET_NAME
+Environment=AWS_REGION=ap-southeast-2
+ExecStart=/home/ec2-user/aws-s3-file-manager/venv/bin/gunicorn -w 2 -b 0.0.0.0:8000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
