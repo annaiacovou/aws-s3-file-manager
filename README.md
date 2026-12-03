@@ -107,14 +107,12 @@ Running it as a service keeps the app going after you close the terminal, and st
 it again when the instance reboots.
 
 ```bash
-# Put your bucket name into the service file
-sed -i 's/BUCKET_NAME=BUCKET_NAME/BUCKET_NAME=YOUR_BUCKET_NAME/' deploy/filemanager.service
-
-sudo cp deploy/filemanager.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now filemanager
-sudo systemctl status filemanager    # should say "active (running)"; press q to exit
+bash deploy/install-service.sh YOUR_BUCKET_NAME
 ```
+
+It should say `active (running)`. The script puts your bucket name into
+[`deploy/filemanager.service`](deploy/filemanager.service), copies it into
+`/etc/systemd/system/`, and starts it.
 
 ## Step 8: Use it
 
