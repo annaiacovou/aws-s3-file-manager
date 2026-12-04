@@ -27,7 +27,7 @@ Browser ──► EC2 instance (Python Flask app, port 8000) ──► S3 bucket
 ## Step 1: Create the S3 bucket
 
 1. Open **S3** → *Create bucket*.
-2. Bucket name: something unique worldwide, e.g. `yourname-file-manager-2026`.
+2. Bucket name: something unique worldwide, e.g. `anna-file-manager-2026`.
    Write it down: it's your `BUCKET_NAME` from now on.
 3. Leave **Block all public access** turned **on**. The app reaches the bucket through
    the IAM role, and downloads use short-lived signed links, so the bucket never has to be public.
@@ -136,6 +136,7 @@ S3 console.
 |---------|-----|
 | Page doesn't load / times out | Instance not running, wrong IP, or port 8000 rule missing or set to an old IP (Step 4) |
 | `Internal Server Error` | Run `sudo journalctl -u filemanager -n 50` to see the error |
+| Service `failed` with `status=203/EXEC` | `gunicorn` isn't installed: run `venv/bin/pip install -r requirements.txt`, then `sudo systemctl restart filemanager` |
 | `AccessDenied` in the logs | Role not attached (Step 3) or bucket name wrong in the policy (Step 2) |
 | Instance Connect fails | The security group needs the SSH (port 22) rule |
 
