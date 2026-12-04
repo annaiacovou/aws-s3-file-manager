@@ -144,16 +144,17 @@ After changing code on GitHub: `cd ~/aws-s3-file-manager && git pull && sudo sys
 
 ## Cost
 
-- **On the AWS Free plan:** usage comes out of your free credits; your card isn't charged.
-- **EC2** is the part that uses credits/money: **stop the instance** when you're not using it
-  (*Instance state* → *Stop instance*). Use a free-tier type such as `t3.micro`.
+- **On the AWS Free plan:** usage came out of free credits.
+- **EC2** Using a free-tier type such as `t3.micro`.
 - **S3** costs almost nothing for a few small files.
 
 ## Security notes
 
 - This app has **no login**. The security group (*My IP*) is the only thing keeping others
-  out, so never set the port 8000 source to `0.0.0.0/0`.
+  out.
 - The app uses plain HTTP. That's fine for learning, but not for real data.
+
+  
 <h1>アプリスクリーンショット</h1>
 <h2>空っぽホームページ</h2>
 <img width="335" height="381" alt="Screenshot 2026-12-04 234741" src="https://github.com/user-attachments/assets/a2f74f04-93d9-48eb-908b-cd0d4da86fea" />
