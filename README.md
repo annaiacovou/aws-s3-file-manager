@@ -13,23 +13,23 @@ Browser ──► EC2 instance (Python Flask app, port 8000) ──► S3 bucket
 
 ---
 
-## What I learned
+## 勉強したこと
 
 - Launching and connecting to a Linux server on EC2
 - Storing files in S3 and keeping a bucket private
-- Giving an EC2 instance permissions with an **IAM role** instead of access keys
+- Giving an EC2 instance permissions with an IAM role instead of access keys
 - Least-privilege IAM policies
-- Opening a port safely with a **security group**
+- Opening a port safely with a security group
 - Running a Python web app as a background service with `systemd`
 
 ---
 
 ## Step 1: Create the S3 bucket
 
-1. Open **S3** → *Create bucket*.
+1. Open S3 → *Create bucket*.
 2. Bucket name: something unique worldwide, e.g. `anna-file-manager-2026`.
    Write it down: it's your `BUCKET_NAME` from now on.
-3. Leave **Block all public access** turned **on**. The app reaches the bucket through
+3. Leave　Block all public access turnedon. The app reaches the bucket through
    the IAM role, and downloads use short-lived signed links, so the bucket never has to be public.
 4. Click *Create bucket*.
 
@@ -154,16 +154,18 @@ After changing code on GitHub: `cd ~/aws-s3-file-manager && git pull && sudo sys
 - This app has **no login**. The security group (*My IP*) is the only thing keeping others
   out, so never set the port 8000 source to `0.0.0.0/0`.
 - The app uses plain HTTP. That's fine for learning, but not for real data.
+<h1>アプリスクリーンショット</h1>
+<h2>空っぽホームページ</h2>
+<img width="335" height="381" alt="Screenshot 2026-12-04 234741" src="https://github.com/user-attachments/assets/a2f74f04-93d9-48eb-908b-cd0d4da86fea" />
 
-## Cleaning up
+<h2>ファイルアプロードする後</h2>
+<img width="346" height="390" alt="Screenshot 2026-12-04 234812" src="https://github.com/user-attachments/assets/25191a64-fefa-45d7-8286-84f0a48a80d9" />
 
-When you're done, take screenshots for this README, then:
-1. **Terminate** the EC2 instance (stopping is not enough to remove it).
-2. Empty and delete the **S3 bucket**.
-3. Delete the IAM role `s3-file-manager-ec2-role`.
+<h2>アプロードボタン押した後</h2>
+<img width="427" height="403" alt="Screenshot 2026-12-04 234826" src="https://github.com/user-attachments/assets/b903cb4a-5231-4ef0-9707-90c4f63fe611" />
 
-## Next steps
+<h2>Delete押す後</h2>
+<img width="416" height="384" alt="Screenshot 2026-12-04 234843" src="https://github.com/user-attachments/assets/cb83b1be-ad0f-4c52-8d77-9d92346cf8d5" />
 
-- Add a login (e.g. Amazon Cognito) so it could be opened to more people
-- Put it behind HTTPS with a domain name
-- Add folders, or show image previews
+
+
